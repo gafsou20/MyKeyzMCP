@@ -74,6 +74,21 @@ Un relais porte sur **n'importe quelle demande** (client, bien, projet, rendez-v
 - **29/12/2026 — étape 2, WhatsApp** ✅ : `docs/relais/modeles-whatsapp.json` (2 modèles utilitaires, 2 boutons), `tests/whatsapp.test.ts` sur le vrai code d'api.uselee et un faux Meta : `MetaTpl::validate` sans défaut, `buildSend`, création, refus avant approbation, envoi, question, réponse. Prochaine étape : MCP.
 - **29/12/2026 — étape 3, MCP** ✅ : 7 outils `relais_*`, consignes, résumé dans `whoami`, version 0.6.0 ; `tests/mcp.test.ts` (scénario complet, homonymes, texte piégé, outils antérieurs identiques). Prochaine étape : paquet et documentation.
 - **29/12/2026 — étape 4, paquet, guide, documentation** ✅ : `docs/relais/` ; commandes de l'étape 2, 4 et 6 du paquet jouées sur le banc. Passage final sur bases recopiées : `npm test` 32 / 32, typecheck et build verts, `php -l` 7.2.34 sur les 5 fichiers, API : seulement des fichiers ajoutés (hors PROJECT.md).
+- **Contrôle `doc-projet` § 5** (29/12/2026) :
+```
+== /root/MyKeyzMCP
+  265  PROJECT.md
+
+git : tout est commité
+
+RÉSULTAT : OK
+== /root/api.mykeyz.jg.app
+  139  PROJECT.md
+
+git : tout est commité
+
+RÉSULTAT : OK
+```
 
 ## Décisions prises en autonomie
 - Aperçu obligatoire côté API (code signé) : un relais ne peut pas partir sans avoir été préparé, même si l'IA saute l'étape.
