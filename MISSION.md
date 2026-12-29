@@ -34,12 +34,12 @@ Un relais porte sur **n'importe quelle demande** (client, bien, projet, rendez-v
 - [ ] Le WhatsApp ne contient que prénoms et titre du relais, jamais la demande complète — vérification : test
 **Ensemble**
 - [ ] `php -l` 7.2, `npm run typecheck`, `npm run build` ; première suite de tests automatisée du MCP pour les relais
-- [ ] Paquet de mise en prod écrit, dans l'ordre, avec retour arrière : droit à ajouter, fichiers API, modèles Meta, variables du MCP (`OAUTH_JWT_SECRET`, `PUBLIC_URL`, `DEPOT_SECRET` ; les personnes connectées devront se reconnecter), actualisation du connecteur
+- [ ] Paquet de mise en prod écrit, dans l'ordre, avec retour arrière : droit à ajouter, fichiers API, modèles Meta, build du MCP, actualisation du connecteur ; aucune variable du MCP à changer
 - [ ] Guide d'une page pour les agents (relier MyKeyz à Claude ou ChatGPT, passer et traiter un relais) ; documentation à jour, contrôle `doc-projet`, git propre et poussé dans les deux dépôts
 
 ## Périmètre
 - Autorisé : `MyKeyzMCP` ; fichiers **neufs** dans `api.mykeyz.jg.app` ; base locale `mykeyz-v2` recopiée sous un autre nom pour les essais ; banc local d'api.uselee
-- Hors périmètre : code d'api.uselee, écran « Relais » dans le CRM, relances automatiques, pièces jointes, relais à plusieurs personnes ou à un client
+- Hors périmètre : authentification et clés du MCP, code d'api.uselee, écran « Relais » dans le CRM, relances automatiques, pièces jointes, relais à plusieurs personnes ou à un client
 - Interdits par défaut : prod, deploy.sh, FTP, force-push, bases de prod, paiements, messages réels, soumission à Meta, suppression irréversible ; ne pas modifier l'existant de l'API MyKeyz
 - Exceptions accordées par Jessy : aucune
 
@@ -48,6 +48,8 @@ Un relais porte sur **n'importe quelle demande** (client, bien, projet, rendez-v
 - Contenu → n'importe quelle demande, pas seulement une fiche client (Jessy, 29/12/2026)
 - Droit → « Passer un relais », vers les agents que la personne voit déjà (Jessy, 29/12/2026)
 - Modifications → l'IA du destinataire demande toujours son accord avant de toucher à MyKeyz (Jessy, 29/12/2026)
+- Langue → français uniquement (Jessy, 29/12/2026)
+- Protection du MCP → laissée telle quelle : ne toucher ni à l'authentification, ni aux clés, ni aux variables (Jessy, 29/12/2026)
 - Retour → par WhatsApp : un MCP ne peut pas déclencher de notification dans Claude ou ChatGPT (Jessy, 29/12/2026)
 
 ## Directives par défaut
@@ -63,7 +65,7 @@ Un relais porte sur **n'importe quelle demande** (client, bien, projet, rendez-v
 4. Paquet de mise en prod, guide des agents, documentation ; repasser tous les critères
 
 ## Questions ouvertes
-- Langue du WhatsApp : français pour tous, ou aussi hébreu et anglais ?
+- Aucune
 
 ## Journal
 <!-- Rempli par la mission : une entrée datée par étape (fait, preuve, prochaine étape) -->
