@@ -1,6 +1,6 @@
 {
   "name": "mykeyz-mcp",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Serveur MCP exposant l'API MyKeyz (CRM immobilier).",
   "type": "module",
   "bin": {
@@ -14,7 +14,8 @@
     "build": "tsc",
     "serve": "node dist/http.js",
     "serve:stdio": "node dist/index.js",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test --test-concurrency=1 tests/*.test.ts"
   },
   "engines": {
     "node": ">=20"

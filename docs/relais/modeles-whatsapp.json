@@ -1,0 +1,36 @@
+{
+  "relais_recu": {
+    "id": 0,
+    "version": 2,
+    "name": "mk_relais_recu_fr",
+    "language": "fr",
+    "category": "UTILITY",
+    "parameter_format": "NAMED",
+    "components": [
+      { "type": "BODY", "text": "Bonjour {{prenom_destinataire}}, {{prenom_auteur}} vous passe un relais dans MyKeyz : « {{titre}} ».\nOuvrez-le dans votre assistant pour lire la demande et y répondre." },
+      { "type": "FOOTER", "text": "Répondez depuis votre assistant, pas dans cette discussion." },
+      { "type": "BUTTONS", "buttons": [
+        { "type": "URL", "text": "Poursuivre avec Claude", "url": "https://claude.ai/new?q=Ouvre%20le%20relais%20MyKeyz%20{{numero}}" },
+        { "type": "URL", "text": "Poursuivre avec ChatGPT", "url": "https://chatgpt.com/?q=Ouvre%20le%20relais%20MyKeyz%20{{numero}}" }
+      ] }
+    ],
+    "examples": { "prenom_destinataire": "Bruno", "prenom_auteur": "Alice", "titre": "Rappeler le notaire", "numero": "128" }
+  },
+  "relais_reponse": {
+    "id": 0,
+    "version": 2,
+    "name": "mk_relais_reponse_fr",
+    "language": "fr",
+    "category": "UTILITY",
+    "parameter_format": "NAMED",
+    "components": [
+      { "type": "BODY", "text": "Bonjour {{prenom_destinataire}}, {{prenom_auteur}} vous a répondu dans MyKeyz sur le relais « {{titre}} ».\nOuvrez-le dans votre assistant pour lire la réponse." },
+      { "type": "FOOTER", "text": "Répondez depuis votre assistant, pas dans cette discussion." },
+      { "type": "BUTTONS", "buttons": [
+        { "type": "URL", "text": "Poursuivre avec Claude", "url": "https://claude.ai/new?q=Ouvre%20le%20relais%20MyKeyz%20{{numero}}" },
+        { "type": "URL", "text": "Poursuivre avec ChatGPT", "url": "https://chatgpt.com/?q=Ouvre%20le%20relais%20MyKeyz%20{{numero}}" }
+      ] }
+    ],
+    "examples": { "prenom_destinataire": "Alice", "prenom_auteur": "Bruno", "titre": "Rappeler le notaire", "numero": "128" }
+  }
+}

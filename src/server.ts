@@ -9,6 +9,7 @@ import { registerTransactionTools } from './tools/transactions.js';
 import { registerGedTools } from './tools/ged.js';
 import { registerAiTools } from './tools/ai.js';
 import { registerReferentialTools } from './tools/referentials.js';
+import { registerRelaisTools } from './tools/relais.js';
 import { INSTRUCTIONS } from './instructions.js';
 
 /**
@@ -26,5 +27,6 @@ export function createServer(): McpServer {
   registerTransactionTools(server);
   registerGedTools(server);
   registerAiTools(server);
+  registerRelaisTools(server);
   return server;
 }

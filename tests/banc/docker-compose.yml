@@ -1,0 +1,53 @@
+# Banc des relais : API MyKeyz LOCALE (code de /root/api.mykeyz.jg.app en lecture seule) + faux Uselee. Jamais la prod.
+#  - PHP n'est relié qu'au réseau interne (aucune sortie Internet) ; base forcée : mykeyz_relais (copie de mykeyz-v2)
+#  - image et point d'entrée repris du banc du CRM V3 (/root/MyKeyzCRMV3/api-locale)
+name: mykeyz-relais
+services:
+  php:
+    build: /root/MyKeyzCRMV3/api-locale
+    image: mykeyzcrmv3-api-php72
+    container_name: mykeyz-relais-php
+    env_file: [.env]
+    environment:
+      MONGO_HOST: mykeyz-relais-web
+      MONGO_PORT: "27017"
+      MONGO_DB: mykeyz_relais
+      MK_RELAIS_USELEE_URL: http://mykeyz-relais-uselee:8080/externe/wa/send
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        rm -rf /app/app && mkdir -p /app/app /app/public
+        for d in controllers models routes utils middlewares config; do ln -s /src/back/$$d /app/app/$$d; done
+        printf '[www]\npm = static\npm.max_children = 24\nclear_env = no\n' > /usr/local/etc/php-fpm.d/zz-local.conf
+        exec php-fpm
+    networks: [internal]
+    volumes:
+      - /root/api.mykeyz.jg.app/controllers:/src/back/controllers:ro
+      - /root/api.mykeyz.jg.app/models:/src/back/models:ro
+      - /root/api.mykeyz.jg.app/routes:/src/back/routes:ro
+      - /root/api.mykeyz.jg.app/utils:/src/back/utils:ro
+      - /root/api.mykeyz.jg.app/middlewares:/src/back/middlewares:ro
+      - /root/api.mykeyz.jg.app/config:/src/back/config:ro
+      - /root/MyKeyzCRMV3/api-locale/public/index.php:/app/public/index.php:ro
+      - /root/MyKeyzCRMV3/api-locale/config.local.php:/app/config.local.php:ro
+  uselee:
+    image: node:22-alpine
+    container_name: mykeyz-relais-uselee
+    command: ["node", "/srv/faux-uselee.mjs"]
+    networks: [internal, mongo]
+    ports: ["127.0.0.1:3296:8080"]
+    volumes: ["./faux-uselee.mjs:/srv/faux-uselee.mjs:ro"]
+  web:
+    image: nginx:alpine
+    container_name: mykeyz-relais-web
+    depends_on: [php]
+    networks: [internal, mongo]
+    ports: ["127.0.0.1:3297:8080"]
+    volumes: ["./nginx.conf:/etc/nginx/nginx.conf:ro"]
+networks:
+  internal:
+    name: mykeyz-relais-internal
+    internal: true
+  mongo:
+    name: mongo_default
+    external: true

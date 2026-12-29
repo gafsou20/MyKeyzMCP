@@ -1,7 +1,7 @@
 # MyKeyzMCP — PROJECT.md
 
 > Document de référence **autonome** du serveur MCP MyKeyz.
-> Dernière mise à jour : 01/11/2026 (v0.5.0 — pièces jointes ChatGPT + liens de dépôt stables).
+> Dernière mise à jour : 29/12/2026 (v0.6.0 — relais entre collègues, **non déployée** ; en ligne : v0.5.0).
 
 ---
 
@@ -59,6 +59,7 @@ Multi-marque : `env_id` 1 = MyKeyz, 2 = SelecSion. Le back filtre sur le `curren
 | `npm run serve` | prod HTTP : `node dist/http.js` |
 | `npm run serve:stdio` / `npm start` | entrée stdio (Claude Desktop local) |
 | `npm run typecheck` | vérification TS |
+| `npm test` | tests des relais, sur banc local (§ 9) |
 
 Installation : `npm install --include=dev` (l'hôte force `omit=dev`).
 
@@ -97,6 +98,8 @@ src/
     run.ts           enveloppe commune : charge les référentiels, exécute, erreurs propres
     schemas.ts       schémas d'entrée partagés (refValue, critères, adresse…)
 docs/JOINTURES.md    cartographie complète des jointures (référence métier)
+docs/relais/         relais : fonctionnement, mise en prod, guide des agents, modèles WhatsApp
+tests/               tests des relais et banc local (tests/banc)
 ```
 
 ### Authentification
@@ -116,7 +119,7 @@ Le MCP les applique :
 
 Validations de Jessy (14/10/2026) : statut de projet = **ProjetStatus** (la collection `model` qui dit ProprieteStatus est fausse) ; `projet.permis` = **ProjetPermis** (ancien booléen obsolète) ; `etage`/`superficie`/`parking_place` = nombres.
 
-## 6. Outils (35)
+## 6. Outils (43)
 
 | Domaine | Outils |
 |---|---|
@@ -128,6 +131,7 @@ Validations de Jessy (14/10/2026) : statut de projet = **ProjetStatus** (la coll
 | Projets | `list_projets`, `get_projet` (+ lots), `create_projet`, `update_projet` |
 | GED | `list_ged`, `ged_lien_depot` (lien temporaire de dépôt — § 6 bis), `ged_upload` (`file_url` https ou base64), `ged_delete` |
 | IA | `generate_seo` |
+| Relais | `relais_preparer`, `relais_envoyer`, `relais_lister`, `relais_ouvrir`, `relais_repondre`, `relais_annuler`, `relais_relancer` ; résumé dans `whoami` → [`docs/relais/README.md`](docs/relais/README.md) |
 | Transactions | `list_transactions`, `get_transaction`, `create_transaction` — **hors périmètre, non retravaillés** (ancien format de sortie) |
 
 ## 6 bis. Ajout de photos / documents (v0.4.0, 25/10/2026)
@@ -197,7 +201,9 @@ Nouveaux fichiers, lecture seule, sans impact sur l'existant : `routes/mcp.php` 
 
 ## 9. Tests
 
-Pas de suite automatisée. Méthode utilisée (v0.2.0 et v0.3.0) :
+**Relais (v0.6.0)** : suite automatisée `npm test` sur l'API locale, un faux Uselee et le vrai code d'Uselee avec un faux Meta ; elle vérifie aussi que les outils antérieurs gardent noms et schémas. Lancement : [`docs/relais/README.md`](docs/relais/README.md#tests).
+
+Autres outils : pas de suite automatisée. Méthode utilisée (v0.2.0 et v0.3.0) :
 - fixture `/param/all` reconstituée depuis la base locale `mykeyz-v2` → tests de résolution et de conversion des critères ;
 - émulation de `DataQuery::setFilters`, de `Propriete::getSearchs()` et des pipelines de `McpController` directement sur Mongo (ex. 221 recherches en cours sur Tel Aviv ; ADL-2223 → 11 acheteurs, MKV-2214 → 24) ;
 - fausse API Express (fixtures de la base locale) + client MCP HTTP pour valider les outils de bout en bout.
@@ -217,6 +223,7 @@ Non validé contre la vraie API : écritures réelles (faute de compte de test).
 
 ## 11. Reste à faire
 
+- Mettre les relais en prod, sur ordre de Jessy : [`docs/relais/mise-en-prod.md`](docs/relais/mise-en-prod.md).
 - Déployer la v0.4.0 (Jessy) avec `DEPOT_SECRET` + `PUBLIC_URL`, et activer l'OAuth (`OAUTH_JWT_SECRET`).
 - Tester le lien de dépôt contre la vraie API (1 photo sur un bien de test), et la taille max acceptée par le back PHP (`post_max_size`).
 - Actualiser / reconnecter le connecteur dans ChatGPT après déploiement (cache des schémas d'outils).
@@ -225,7 +232,7 @@ Non validé contre la vraie API : écritures réelles (faute de compte de test).
 - Corriger la recherche #1533 en prod (casse le matching bien → acheteurs du CRM).
 - Retravailler les transactions (quand ce sera dans le périmètre).
 - Alléger la liste des outils (~48 000 caractères, surtout les schémas de sortie des transactions).
-- Ajouter une suite de tests automatisée (fixtures anonymisées).
+- Étendre la suite de tests aux outils antérieurs aux relais (fixtures anonymisées).
 
 ## 12. Historique
 
@@ -237,6 +244,7 @@ Non validé contre la vraie API : écritures réelles (faute de compte de test).
 | 14/10/2026 | 0.3.0 | Routes back `/mcp/*` (nouveaux fichiers) + `list_searches`, `search_stats`, `find_buyers` robuste, graphies de villes, compteur d'acheteurs fiable |
 | 01/11/2026 | 0.5.0 | `ged_ajouter_fichier` : pièce jointe de la conversation via `_meta["openai/fileParams"]` (ChatGPT passe `{download_url, file_id, mime_type?, file_name?}`) ; liens de dépôt stables (clé `.depot-secret`) ; téléchargements : redirections suivies et revalidées (https, hôte public), User-Agent |
 | 01/11/2026 (soir) | 0.5.0 | **Déployé par Jessy** ; envoi d'une photo jointe dans ChatGPT → GED **validé en réel par Jessy**. Commit suivant `9b63fb1` (`/health` affiche `version` et `depot_cle_stable`, version annoncée lue dans package.json) **pas encore déployé** |
+| 29/12/2026 | 0.6.0 | Relais entre collègues : 7 outils, résumé dans `whoami`, première suite de tests ; API `cd3984f`. **Non déployé** |
 | 25/10/2026 | 0.4.0 | Ajout de photos / documents : `ged_lien_depot` (page de dépôt temporaire), `ged_upload` par `file_url`, data URL forcée (corrige les fichiers vides du base64 brut) |
 
 ---
