@@ -1,6 +1,6 @@
 # Relais : mise en production
 
-> **État le 29/12/2026 au soir** (ordre de Jessy) : étape 1 **faite** (API) ; étape 4 **soumise** à Meta, en attente : `mk_relais_recu_fr` = `1861301535077244`, `mk_relais_reponse_fr` = `2186467705292810` (utilitaires) ; étape 5 : **fichiers placés**, install, build et redémarrage par Jessy. Restent les étapes 0, 2, 3, 6, 7, 8.
+> **État le 29/12/2026 au soir** (ordre de Jessy) : étape 1 **faite** (API) ; étape 4 **soumise** à Meta, en attente : `mk_relais_recu_fr` = `1861301535077244`, `mk_relais_reponse_fr` = `2186467705292810` (utilitaires) ; étape 5 : **fichiers placés**, install, build et redémarrage par Jessy. étape 2 **faite** par bloc temporaire de `TestController` (retiré) : module « Relais » et droit « Passer un relais », attribué à personne ; `relais_config` créé avec les deux modèles, **`enabled: false`**. Restent les étapes 0, 3, 6 (passer `enabled` à `true` une fois les modèles approuvés), 7, 8.
 > Étape 5, retour arrière : `/root/.backups/mcp-mykeyz-20261229/avant.tar.gz` sur le serveur (pas de dépôt git là-bas : ni `git pull`, ni `git checkout`).
 > Chaque étape restante attend l'ordre de Jessy. Tant que l'étape 6 n'est pas faite, aucun relais ne peut être créé.
 > Aucune variable du MCP à changer. Aucun code à envoyer sur api.uselee.com.
