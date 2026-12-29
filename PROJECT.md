@@ -1,7 +1,7 @@
 # MyKeyzMCP — PROJECT.md
 
 > Document de référence **autonome** du serveur MCP MyKeyz.
-> Dernière mise à jour : 29/12/2026 (v0.6.0 — relais entre collègues, **non déployée** ; en ligne : v0.5.0).
+> Dernière mise à jour : 29/12/2026 (v0.6.0 — relais entre collègues, **fichiers placés sur le serveur**, install, build et redémarrage par Jessy).
 
 ---
 
@@ -244,7 +244,7 @@ Non validé contre la vraie API : écritures réelles (faute de compte de test).
 | 14/10/2026 | 0.3.0 | Routes back `/mcp/*` (nouveaux fichiers) + `list_searches`, `search_stats`, `find_buyers` robuste, graphies de villes, compteur d'acheteurs fiable |
 | 01/11/2026 | 0.5.0 | `ged_ajouter_fichier` : pièce jointe de la conversation via `_meta["openai/fileParams"]` (ChatGPT passe `{download_url, file_id, mime_type?, file_name?}`) ; liens de dépôt stables (clé `.depot-secret`) ; téléchargements : redirections suivies et revalidées (https, hôte public), User-Agent |
 | 01/11/2026 (soir) | 0.5.0 | **Déployé par Jessy** ; envoi d'une photo jointe dans ChatGPT → GED **validé en réel par Jessy**. Commit suivant `9b63fb1` (`/health` affiche `version` et `depot_cle_stable`, version annoncée lue dans package.json) **pas encore déployé** |
-| 29/12/2026 | 0.6.0 | Relais entre collègues : 7 outils, résumé dans `whoami`, première suite de tests ; API `cd3984f`. **Non déployé** |
+| 29/12/2026 | 0.6.0 | Relais entre collègues : 7 outils, résumé dans `whoami`, première suite de tests ; API `cd3984f`, en prod. Fichiers du MCP placés sur le serveur le 29/12 (serveur LAF 85.215.100.238, `/var/www/vhosts/jg.app/mcp.mykeyz.jg.app`, `.env` intact, sauvegarde `/root/.backups/mcp-mykeyz-20261229/avant.tar.gz` sur ce serveur) ; **build par Jessy** |
 | 25/10/2026 | 0.4.0 | Ajout de photos / documents : `ged_lien_depot` (page de dépôt temporaire), `ged_upload` par `file_url`, data URL forcée (corrige les fichiers vides du base64 brut) |
 
 ---
