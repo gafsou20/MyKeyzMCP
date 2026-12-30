@@ -1,6 +1,6 @@
 # Relais : confier une demande à un collègue
 
-> Vérifiée dans le code le 29/12/2026 · état : **prête, non déployée** · [mise en prod](mise-en-prod.md) · [guide des agents](guide-agents.md) · [modèles WhatsApp](modeles-whatsapp.json)
+> Vérifiée dans le code le 29/12/2026 · état : **en prod, activée le 30/12/2026** · [mise en prod](mise-en-prod.md) · [guide des agents](guide-agents.md) · [modèles WhatsApp](modeles-whatsapp.json)
 
 ## Parcours
 1. L'auteur demande à son IA de passer le relais : `relais_preparer` montre l'aperçu, rien ne part.

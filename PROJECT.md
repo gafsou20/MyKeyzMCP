@@ -223,7 +223,7 @@ Non validé contre la vraie API : écritures réelles (faute de compte de test).
 
 ## 11. Reste à faire
 
-- Mettre les relais en prod, sur ordre de Jessy : [`docs/relais/mise-en-prod.md`](docs/relais/mise-en-prod.md).
+- Relais activés le 30/12/2026 : attribuer le droit « Passer un relais », reconnecter MyKeyz dans Claude / ChatGPT, faire le premier vrai relais → [`docs/relais/mise-en-prod.md`](docs/relais/mise-en-prod.md).
 - Déployer la v0.4.0 (Jessy) avec `DEPOT_SECRET` + `PUBLIC_URL`, et activer l'OAuth (`OAUTH_JWT_SECRET`).
 - Tester le lien de dépôt contre la vraie API (1 photo sur un bien de test), et la taille max acceptée par le back PHP (`post_max_size`).
 - Actualiser / reconnecter le connecteur dans ChatGPT après déploiement (cache des schémas d'outils).
